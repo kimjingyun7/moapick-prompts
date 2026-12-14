@@ -529,7 +529,7 @@ ol {
 /* ---------- prompt cards ---------- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 .card {
@@ -581,6 +581,27 @@ ol {
   padding: 10px;
   background: #f6f4ee;
 }
+/* 세로 착샷 카드: 카드 미디어에서 얼굴이 잘리지 않도록 위쪽을 기준으로 잡습니다. */
+.card-media--video img {
+  object-position: 50% 20%;
+}
+.media-chip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(23, 24, 27, 0.72);
+  backdrop-filter: blur(4px);
+}
 .badges {
   position: absolute;
   top: 12px;
@@ -613,6 +634,11 @@ ol {
   background: var(--hot-soft);
   color: var(--hot);
   border-color: rgba(180, 71, 31, 0.14);
+}
+.badge--new {
+  background: #fff6e2;
+  color: #8a5a12;
+  border-color: rgba(138, 90, 18, 0.16);
 }
 .badges--static {
   position: static;
@@ -948,6 +974,19 @@ ol {
   width: 100%;
   aspect-ratio: 4 / 4.6;
   object-fit: cover;
+}
+.compare video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #f6f4ee;
+}
+/* 영상 카드: 왼쪽 누끼 컷도 같은 높이로 맞춰 두 칸을 정렬합니다. */
+.compare--video #compareBefore img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #f6f4ee;
 }
 .compare figcaption {
   display: flex;

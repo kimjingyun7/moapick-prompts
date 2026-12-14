@@ -465,7 +465,7 @@
     return (badges || [])
       .map(function (b) {
         var cls =
-          b === "무료" ? "badge badge--free" : b === "인기" ? "badge badge--hot" : "badge";
+          b === "무료" ? "badge badge--free" : b === "인기" ? "badge badge--hot" : b === "신규" ? "badge badge--new" : "badge";
         return (
           '<span class="' + cls + '">' + esc(b) + (b === "인기" ? " 🔥" : "") + "</span>"
         );
@@ -480,6 +480,7 @@
       '">' +
       '<div class="card-media' +
       (p.id === "ghost-mannequin" || p.id === "fabric-4cut" ? " card-media--contain" : "") +
+      (p.afterVideo ? " card-media--video" : "") +
       '">' +
       '<div class="badges">' +
       badgeHTML(p.badges) +
@@ -489,6 +490,7 @@
       '" alt="' +
       esc(p.title) +
       ' 결과 예시" loading="lazy" width="800" height="670">' +
+      (p.afterVideo ? '<span class="media-chip">▶ 영상 있음</span>' : "") +
       "</div>" +
       '<div class="card-body">' +
       '<p class="card-kicker">프롬프트 · ' +
@@ -578,9 +580,47 @@
     $("#compareBefore img").src = p.before;
     $("#compareBefore img").alt = "원본 사진";
     $("#compareBefore .label").textContent = p.beforeLabel;
-    $("#compareAfter img").src = p.after;
-    $("#compareAfter img").alt = "생성 결과";
+
+    /* 애프터 칸: 영상이 있으면 video로, 없으면 기존처럼 img로 */
+    var afterFig = $("#compareAfter");
+    var afterImg = afterFig.querySelector("img");
+    if (p.afterVideo) {
+      var vid = document.createElement("video");
+      vid.src = p.afterVideo;
+      vid.poster = p.after;
+      vid.autoplay = true;
+      vid.loop = true;
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.controls = true;
+      vid.playsInline = true;
+      vid.preload = "metadata";
+      vid.setAttribute("playsinline", "");
+      vid.setAttribute("muted", "");
+      vid.setAttribute("aria-label", p.title + " 결과 예시 영상");
+      if (afterImg) afterImg.replaceWith(vid);
+      else afterFig.prepend(vid);
+      afterFig.classList.add("has-video");
+      var compareBox = afterFig.parentElement;
+      if (compareBox) compareBox.classList.add("compare--video");
+      /* 일부 브라우저는 autoplay 속성을 무시하므로 한 번 더 시도합니다. */
+      var kick = vid.play();
+      if (kick && kick.catch) kick.catch(function () {});
+    } else if (afterImg) {
+      afterImg.src = p.after;
+      afterImg.alt = "생성 결과";
+    }
     $("#compareAfter .label").textContent = p.afterLabel;
+
+    /* 영상 카드는 안내 문구를 영상에 맞게 */
+    if (p.afterVideo) {
+      var cmpNote = $(".compare-note");
+      if (cmpNote) {
+        cmpNote.innerHTML =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto; margin-top: 4px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>' +
+          "오른쪽은 실제로 생성한 10초 영상입니다. 소리를 들으려면 재생 버튼 옆 음소거를 풀어 주세요.";
+      }
+    }
 
     $("#inList").innerHTML = p.whatIn
       .map(function (t) {
@@ -845,7 +885,7 @@
         if (status) status.textContent = "모아픽 툴 · 준비 중";
         el.addEventListener("click", function (e) {
           e.preventDefault();
-          toast("모아픽 툴은 준비 중이에요. 프롬프트 3종은 지금 바로 받을 수 있어요");
+          toast("모아픽 툴은 준비 중이에요. 프롬프트는 지금 바로 받을 수 있어요");
         });
       }
     });

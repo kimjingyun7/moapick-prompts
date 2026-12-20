@@ -486,7 +486,7 @@
       badgeHTML(p.badges) +
       "</div>" +
       '<img src="' +
-      esc(p.after) +
+      esc(p.cardImage || p.after) +
       '" alt="' +
       esc(p.title) +
       ' 결과 예시" loading="lazy" width="800" height="670">' +
@@ -524,7 +524,7 @@
       encodeURIComponent(p.id) +
       '">' +
       '<img src="' +
-      esc(p.after) +
+      esc(p.cardImage || p.after) +
       '" alt="" loading="lazy">' +
       '<span class="txt"><b>' +
       esc(p.emoji + " " + p.title) +
@@ -598,6 +598,8 @@
       vid.setAttribute("playsinline", "");
       vid.setAttribute("muted", "");
       vid.setAttribute("aria-label", p.title + " 결과 예시 영상");
+      /* 세로 9:16 영상 등 카드별로 크롭 위치를 조정할 때 사용 (예: "50% 20%") */
+      if (p.afterVideoPosition) vid.style.objectPosition = p.afterVideoPosition;
       if (afterImg) afterImg.replaceWith(vid);
       else afterFig.prepend(vid);
       afterFig.classList.add("has-video");

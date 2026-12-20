@@ -12,14 +12,15 @@ seller-prompt-hub/
 ├── supabase-setup.sql    leads 테이블 + RLS (anon INSERT만 허용)
 ├── assets/
 │   ├── config.js         ★ 배포 전 채워야 하는 파일 (Supabase URL/키 등)
-│   ├── data.js           프롬프트 4종 (제목·요약·비포/애프터·본문)
+│   ├── data.js           프롬프트 5종 (제목·요약·비포/애프터·본문)
 │   ├── app.js            게이트·저장·렌더링 전부
 │   ├── style.css         디자인
 │   ├── favicon.svg
 │   ├── before-fabric.jpg / after-fabric.jpg      원단·디테일 4컷
 │   ├── before-ghost.jpg  / after-ghost.jpg       고스트 마네킹
 │   ├── before-flatlay.jpg/ after-flatlay.jpg     코디 플랫레이
-│   └── before-video.jpg  / after-video-photo.jpg / after-video.mp4   누끼→착용 영상
+│   ├── before-video.jpg  / after-video-photo.jpg / after-video.mp4   누끼→착용 영상
+│   └── before-bag.jpg    / after-bag.jpg / card-bag.jpg / after-bag-reel.mp4   가방 실사 연출컷·숏츠 영상
 └── README.md
 ```
 
@@ -102,7 +103,7 @@ git push -u origin main
 
 ## 4. 배포 후 확인 체크리스트
 
-- [ ] `index.html` 카드 4장이 뜨고, 클릭 시 `detail.html?id=...` 로 이동
+- [ ] `index.html` 카드 5장이 뜨고, 클릭 시 `detail.html?id=...` 로 이동
 - [ ] 상세에서 비포/애프터 사진이 나오고, 모바일 하단에 고정 CTA가 보임
 - [ ] CTA → 이메일 입력 → 동의 체크 → **프롬프트 바로 열기** → `prompt.html?id=...`로 이동
 - [ ] 이메일 미입력 / 형식 오류 / 동의 미체크 시 안내 문구 표시
@@ -122,11 +123,13 @@ beforeLabel, afterLabel, afterCaption, summaryLong, intro[], whatIn[], whatOut[]
 steps[], limits[], faq[{q,a}], file, prompt`
 
 선택 필드: `afterVideo` — 있으면 상세 페이지의 애프터 칸이 `<video>`(autoplay·loop·muted·controls·playsinline)로
-재생됩니다. 없는 카드는 지금처럼 이미지로 나옵니다. 카드 목록의 대표 이미지는 `after`(포스터)를 그대로 씁니다.
-영상은 `-movflags +faststart`로 인코딩해 두면 첫 프레임이 빴리 뜹니다.
+재생됩니다. 없는 카드는 지금처럼 이미지로 나옵니다. 카드 목록의 대표 이미지는 `after`(포스터)를 그대로 쓰고,
+카드 목록에서만 다른 크롭을 쓰고 싶으면 `cardImage`(예: `assets/card-bag.jpg`)를 지정하면 됩니다.
+`afterVideoPosition`(예: `"50% 20%"`)을 넣으면 영상의 크롭 기준점(object-position)을 카드별로 조정합니다.
+영상은 `-movflags +faststart`로 인코딩해 두면 첫 프레임이 빨리 뜹니다.
 새 이미지·영상은 `assets/`에 넣고 상대 경로(`assets/...jpg`, `assets/...mp4`)로 적으면 됩니다.
 
-> 카드가 4개 이상이 되면 메인 그리드는 자동으로 4열입니다(1000px 이하 2열, 720px 이하 1열).
+> 메인 카드 그리드는 한 줄에 4열이고, 카드가 5장처럼 홀수면 마지막 줄 카드가 가운데로 정렬됩니다(1000px 이하 2열, 720px 이하 1열).
 
 ## 6. 남은 설정 (운영자)
 

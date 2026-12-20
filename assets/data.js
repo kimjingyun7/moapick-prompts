@@ -339,6 +339,172 @@ STEP 1에서 만든 착샷(필요 시 원본 누끼 사진도 함께)을 첨부�
 - 소리(오디오): 겨울 거리에서 멀리 차 지나가는 소리와 카페 문 밖으로 들리는 은은한 캐롤.
 - 스타일: Shot on iPhone 17 Pro Max, unedited iPhone video, flat overcast light, muted colours, 배경 블러 없음, 피부 질감·잔머리·원단 주름, subtle film grain, candid ordinary moment, not an advertisement.`,
   },
+
+  /* ------------------------------------------------------------------ */
+  "bag-reel-set": {
+    id: "bag-reel-set",
+    emoji: "👜",
+    title: "가방 실사 연출컷·숏츠 영상 세트 프롬프트",
+    cardSummary:
+      "가방 사진 1장으로 상세설명 → AI티 없는 실사 모델 연출컷 → 10초 숏츠·릴스 영상까지 세 단계로",
+    badges: ["무료", "신규"],
+    tools: "제미나이 · Google Flow",
+    ratio: "9:16 세로형",
+    hero: "assets/after-bag.jpg",
+    cardImage: "assets/card-bag.jpg",
+    before: "assets/before-bag.jpg",
+    after: "assets/after-bag.jpg",
+    afterVideo: "assets/after-bag-reel.mp4",
+    afterVideoPosition: "50% 20%",
+    beforeLabel: "원본 · 가방 단독 컷",
+    afterLabel: "결과 · 10초 숏츠 영상",
+    afterCaption:
+      "흰 배경의 버건디 셔링백 한 장이 카페 거리에서 메고 걷는 실사 모델 컷이 되고, 이어서 가방 클로즈업 → 반 바퀴 회전 → 카페 앞 포즈까지 담긴 10초 세로 영상이 됩니다. 가죽 결·주름·스트랩 색은 원본 그대로입니다.",
+    summaryLong:
+      "가방 사진 한 장이면 됩니다. 사진 속 가방의 가죽 결·주름·스트랩·색감을 그대로 유지한 채, 상세설명 작성부터 AI티 없는 실사 모델 연출컷, 그 컷으로 만드는 10초 숏츠·릴스 영상까지 세 단계로 뽑는 세트 프롬프트입니다.",
+    intro: [
+      "가방은 메고 걸어 보여야 팔립니다. 어깨에 얹었을 때 크기가 어떤지, 스트랩이 어디에 떨어지는지, 걸을 때 주름이 어떻게 접히는지 — 단독 컷 한 장으로는 그게 잘 안 보입니다.",
+      "그 연출컷과 영상을 모델도, 장소도, 촬영 시간도 없이 만드는 게 이 세트입니다. STEP 1에서 사진 속 가방을 기준으로 상세설명을 쓰고, STEP 2에서 실사 모델 연출컷을 뽑고(플라스틱 피부·인형 얼굴 같은 AI 느낌을 걷어내는 기준과 네거티브 프롬프트 포함), STEP 3에서 그 컷을 10초 세로 영상으로 넘깁니다.",
+    ],
+    whatIn: [
+      "가방 단독 사진 1장 — 흰 배경 정면 컷이 가장 좋습니다 (각도·디테일 컷이 있으면 함께 첨부하면 설명이 더 정확해집니다)",
+      "STEP 1은 사진 1장이면 되고, STEP 2·3은 같은 대화창에서 이어서 진행합니다",
+      "STEP 3에서는 STEP 2에서 고른 연출컷을 첨부합니다",
+      "제미나이(이미지·영상 생성) 또는 Google Flow 화면",
+    ],
+    whatOut: [
+      "STEP 1 · 사진 속 가방 기준의 상세페이지 상세설명 (소재·색상·디테일·수납·코디 제안·관리 문구)",
+      "STEP 2 · 카페 거리를 걷는 9:16 세로 실사 모델 연출컷 1장 — 모공·잔털·잔머리·눈빛까지 실제 사진처럼",
+      "STEP 3 · 걷기 → 가방 클로즈업 → 반 바퀴 회전 → 카페 앞 포즈가 담긴 10초 세로 영상",
+      "네거티브 프롬프트로 플라스틱 피부·인형 얼굴·과한 보정·CG 느낌을 걷어낸 결과",
+    ],
+    steps: [
+      "STEP 1 프롬프트를 제미나이에 붙여넣고 가방 사진 1장을 첨부해 상세설명을 먼저 받습니다. 사진으로 알 수 없는 소재·치수는 [추정]으로 표시됩니다.",
+      "같은 대화에 STEP 2 프롬프트(Positive + Negative)를 붙여넣고 연출컷을 만듭니다. 얼굴이 AI처럼 보이거나 가방 색이 달라지면 2~3번 다시 돌려 가장 실제 사진 같은 컷을 고릅니다.",
+      "STEP 3 프롬프트와 함께 고른 연출컷을 첨부해 10초 영상으로 변환합니다. 동작이 잘렸으면 '동작을 조금 더 천천히'를 한 줄 덧붙여 다시 돌립니다.",
+      "완성된 영상은 .mp4로 저장해 릴스·쇼츠에 올리고, 상세페이지에는 영상의 한 프레임을 캡처해 대표 컷으로 씁니다.",
+    ],
+    limits: [
+      "가방 단독 사진에는 크기 기준이 없어서, 모델이 가방을 생각보다 크거나 작게 멘 것처럼 그릴 때가 있습니다. 가방이 화면의 절반가량을 차지하는 사진이 비율을 가장 잘 지킵니다.",
+      "가죽 결과 셔링 주름은 이미지 단계보다 영상 단계에서 뭉개지기 쉽습니다. 클로즈업 구간에서 가죽 결이 사라졌다면 그 영상은 다시 돌리는 편이 낫습니다.",
+      "긴 스트랩·체인·버클처럼 가는 부자재는 영상에서 흔들리거나 끊겨 보일 수 있습니다. 원본과 달라 보이면 버리세요.",
+      "영상은 한 번에 10초 안팎까지만 나옵니다. 더 길게 쓰려면 컷을 나눠 여러 번 생성한 뒤 이어 붙여야 합니다.",
+      "얼굴은 컷마다 조금씩 달라집니다. STEP 2에서 고른 연출컷을 STEP 3에 꼭 첨부해야 같은 인물로 이어집니다.",
+      "제미나이 무료 계정은 영상 생성 횟수가 이미지보다 훨씬 빡빡합니다. 상세설명과 연출컷을 확정한 뒤 영상을 마지막에 돌리세요.",
+      "상세설명의 소재·치수는 사진만으로 알 수 없어 [추정]으로 표시됩니다. 판매 전에 실제 스펙으로 고쳐 주세요.",
+      "배경 간판에 한글이 크게 들어가면 글자가 깨질 수 있습니다.",
+    ],
+    faq: [
+      {
+        q: "가방 사진이 아니라 착샷으로도 되나요?",
+        a: "됩니다. 다만 STEP 2는 사진 속 가방을 기준으로 다시 그리기 때문에, 가방이 가장 크고 선명하게 보이는 사진을 쓰는 편이 결과가 좋습니다.",
+      },
+      {
+        q: "AI티 안 나게 하는 장치가 뭔가요?",
+        a: "STEP 2·3 프롬프트에 모공·잔털·잔머리·눈빛 수분감·미세한 비대칭 같은 실제 사람의 디테일을 넣고, 플라스틱 피부·인형 얼굴·과한 보정·CG 같은 AI 느낌은 네거티브 프롬프트로 빼 두었습니다.",
+      },
+      {
+        q: "STEP 1만 쓰고 싶어요.",
+        a: "됩니다. STEP 1은 그 자체로 상세설명 프롬프트라 사진 1장만으로 돌아갑니다. 설명이 필요 없으면 STEP 2부터 시작하세요.",
+      },
+      {
+        q: "영상은 어떤 도구로 만드나요?",
+        a: "제미나이 영상 생성 또는 Google Flow에서 만들 수 있습니다. 무료 계정은 영상 생성 횟수 제한이 이미지보다 빡빡하니, 연출컷을 먼저 확정하고 영상은 마지막에 돌리는 순서를 권합니다.",
+      },
+      {
+        q: "가방 색이 원본과 다르게 나와요.",
+        a: "STEP 2 프롬프트의 '가방의 색상·가죽 질감·주름을 원본 그대로' 문구를 강조하고, 어둡게 찍힌 사진보다 흰 배경에서 밝게 찍힌 사진을 쓰면 색 재현이 안정적입니다.",
+      },
+      {
+        q: "만든 영상을 판매 페이지에 써도 되나요?",
+        a: "생성물의 사용 범위는 제미나이·Google Flow 각 도구의 약관을 따릅니다. 판매에 쓰기 전에 한 번 확인해 주세요.",
+      },
+    ],
+    file: "모아픽-가방-실사연출컷-숏츠영상-세트-프롬프트.txt",
+    prompt: `[세트 구성 · 가방 사진 1장으로 3단계]
+STEP 1. 가방 사진만 보고 상세설명 자동 작성 (한국어)
+STEP 2. AI티 없는 실사 모델 연출컷 생성 (영문 Positive + Negative)
+STEP 3. 연출컷 기반 10초 숏츠·릴스 영상 생성 (영문 Positive + Negative)
+
+· 준비물: 가방 단독 사진 1장(흰 배경 정면 컷 권장). 각도·디테일 컷이 있으면 함께 첨부하세요.
+· 세 단계 모두 같은 대화창에서 이어서 진행하세요. (가방 기준을 계속 기억하게 하려는 것)
+· 사용 도구: 제미나이(이미지·영상 생성) 또는 Google Flow
+
+────────────────────────────────────
+[STEP 1 · 상세설명 자동 작성]
+· 하는 일: 가방 사진 1장을 첨부하면 상세페이지에 바로 쓸 상세설명을 씁니다.
+· 안내: 사진으로 확인할 수 없는 소재·치수는 지어내지 말고 [추정]으로 표시하게 해 두었습니다. 판매 전에 실제 스펙으로 고쳐 주세요.
+
+You are a Korean fashion e-commerce copywriter. Look only at the attached bag photo and write a product detail-page description in Korean for a one-person women's clothing and accessories seller.
+
+[Output structure]
+1. Hook — one short Korean sentence (about 20 characters) that captures the bag's mood and key point.
+2. Material & texture — describe only what is visible: leather grain, sheen, gathered/ruched folds, stitching. If the photo cannot confirm something (genuine vs. faux leather, lining, closure type), label it as [추정].
+3. Color — the real color in the photo, in a common Korean color name (for example 버건디, 다크 브라운).
+4. Shape & details — ruching/gathered detail, strap length and attachment, closure, approximate size compared with the hand or nearby objects, and what fits inside.
+5. Styling — 2–3 outfit ideas by season.
+6. Wear & care tips — how to carry it (shoulder, crossbody) and simple storage/care notes.
+7. [추정] checklist — list every [추정] item again at the end so the seller can verify before publishing.
+
+[Rules]
+- Do not invent brand names, logos, measurements, or materials that are not visible in the photo.
+- No exaggerated claims ("best", "100%", "must-have").
+- Keep the tone plain and factual, like a real Korean shopping mall detail page.
+
+────────────────────────────────────
+[STEP 2 · AI티 없는 실사 모델 연출컷 생성]
+· 하는 일: STEP 1과 같은 대화에서 가방 사진 1장을 기준으로, 모델이 가방을 메고 카페 거리를 걷는 9:16 세로 연출컷을 만듭니다.
+· 안내: 아래 Positive 프롬프트를 붙여넣고, 같은 요청에 Negative 프롬프트를 함께 넣으세요. 네거티브 칸이 따로 있는 도구면 그 칸에, 없는 도구면 Positive 끝에 'Negative Prompt:'부터 그대로 이어 붙이면 됩니다.
+
+Edit the attached bag photo into a candid editorial photograph, vertical 9:16 portrait ratio.
+
+[Product fidelity]
+Keep the bag exactly as it is in the photo: same color, same leather grain and gathered/ruched folds, same strap color and attachment, same shape and proportions. Do not restyle, resize, or add logos, buckles, or details that are not in the original photo.
+
+[Scene & styling]
+A realistic Korean woman in her late 20s is walking along a quiet Korean cafe street, carrying this exact bag on her shoulder. She wears an oversized cream knit sweater and beige wide-leg trousers, with minimal jewelry. She is captured mid-stride, looking slightly toward the camera with a subtle natural expression. Natural overcast daylight, glass storefronts, a sidewalk cafe table and a small signboard in the soft-focus background — no readable text in the background.
+
+[Model — real photographed person, not an AI face]
+A stunning female model, highly realistic and naturally beautiful, with an attractive model face, symmetrical facial harmony, high cheekbones, a softly defined jawline, and captivating eyes.
+She has luminous glass skin, a radiant healthy complexion, ultra-detailed natural skin texture, visible pores, subtle skin translucency, and a soft hydrated glow.
+Most importantly, make the model look like a real photographed person, not an AI-generated face. Add realistic human details such as natural skin pores, fine peach fuzz, slight natural asymmetry, subtle tonal variation, realistic eye moisture, believable catchlights, individual eyebrow hairs, soft flyaway hairs, and natural lip texture.
+Her beauty should feel human and believable, not artificial or overly perfect. Avoid an overly generic AI-beauty look. Her face should feel distinctive, memorable, and naturally human.
+
+[Camera & realism]
+Shot on a full-frame camera with a 35mm lens at f/2.0, natural overcast light, muted colors, gentle film grain, candid ordinary moment, not an advertisement. The bag stays in sharp focus.
+
+Negative Prompt:
+cartoon, anime, illustration, CGI, 3D render, doll face, plastic skin, waxy skin, porcelain skin, over-smoothed skin, airbrushed skin, beauty filter, overly perfect face, generic AI beauty face, lifeless expression, fake pores, blurry details, low resolution, over-sharpened skin, unnatural symmetry, glassy eyes, clumpy lashes, heavy makeup, harsh eyeliner, unnatural skin tone, distorted facial features, extra fingers, malformed hands, artificial lighting, unrealistic texture
+
+────────────────────────────────────
+[STEP 3 · 10초 숏츠·릴스 영상 생성]
+· 하는 일: STEP 2에서 고른 연출컷 1장을 10초 세로 영상으로 바꿉니다. 걷기 → 가방 클로즈업 → 반 바퀴 회전 → 카페 앞 포즈 순서입니다.
+· 안내: 반드시 STEP 2에서 고른 연출컷을 첨부하세요. 얼굴과 가방이 컷마다 바뀌지 않게 하는 기준선 역할을 합니다. 네거티브는 영상 도구가 지원하면 함께 넣으세요.
+
+Animate the attached photo into a 10-second vertical 9:16 Reels/Shorts video. Keep the same woman, the same face, the same outfit, the same bag, and the same cafe street.
+
+[0–3s] Handheld medium shot: she walks toward the camera along the cafe sidewalk, shoulders relaxed, the bag swinging gently at her side. Her hair moves slightly in a light breeze.
+[3–6s] The camera tilts down into a close-up of the bag: leather grain, gathered folds and the strap stay identical to the reference photo, while she lightly touches the strap.
+[6–8s] She stops in front of the cafe and turns half a circle, showing the bag from the side and back.
+[8–10s] She stands by a small cafe table, resting one hand near the strap and looking softly at the camera with a subtle natural smile.
+
+[Consistency]
+- Face, hair and makeup must match the attached photo exactly. Do not change her identity between cuts.
+- The bag must stay 100% identical to the attached photo: same color, same leather grain, same gathered folds, same strap length and attachment. No morphing, no extra hardware, no logo.
+- Same cream knit sweater and beige wide-leg trousers throughout.
+
+[Model — real photographed person, not an AI face]
+A stunning female model, highly realistic and naturally beautiful, with an attractive model face, symmetrical facial harmony, high cheekbones, a softly defined jawline, and captivating eyes.
+She has luminous glass skin, a radiant healthy complexion, ultra-detailed natural skin texture, visible pores, subtle skin translucency, and a soft hydrated glow.
+Most importantly, make the model look like a real photographed person, not an AI-generated face. Add realistic human details such as natural skin pores, fine peach fuzz, slight natural asymmetry, subtle tonal variation, realistic eye moisture, believable catchlights, individual eyebrow hairs, soft flyaway hairs, and natural lip texture.
+Her beauty should feel human and believable, not artificial or overly perfect. Avoid an overly generic AI-beauty look. Her face should feel distinctive, memorable, and naturally human.
+
+[Camera & audio]
+Natural handheld smartphone-style movement with realistic tempo — no slow motion, no artificial camera shake. Soft overcast daylight, muted colors, subtle film grain, candid ordinary moment, not an advertisement. Ambient quiet street sound only: distant cars, footsteps, a soft cafe murmur. No music, no voiceover, no text overlays, no captions.
+
+Negative Prompt:
+cartoon, anime, illustration, CGI, 3D render, doll face, plastic skin, waxy skin, porcelain skin, over-smoothed skin, airbrushed skin, beauty filter, overly perfect face, generic AI beauty face, lifeless expression, fake pores, blurry details, low resolution, over-sharpened skin, unnatural symmetry, glassy eyes, clumpy lashes, heavy makeup, harsh eyeliner, unnatural skin tone, distorted facial features, extra fingers, malformed hands, artificial lighting, unrealistic texture, morphing, warping, flicker, identity change, text, logo, watermark`,
+  },
 };
 
-window.MOAPICK_ORDER = ["fabric-4cut", "ghost-mannequin", "flatlay-ootd", "lookbook-video"];
+window.MOAPICK_ORDER = ["fabric-4cut", "ghost-mannequin", "flatlay-ootd", "lookbook-video", "bag-reel-set"];
